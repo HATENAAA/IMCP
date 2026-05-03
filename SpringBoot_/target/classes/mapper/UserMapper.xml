@@ -1,0 +1,20 @@
+<mapper namespace="com.hystu.springboot_.mapper.UserMapper">
+
+    <resultMap id="BaseResultMap" type="com.hystu.springboot_.entity.User">
+        <id column="id" property="id" jdbcType="INTEGER"/>
+        <result column="username" property="username" jdbcType="VARCHAR"/>
+        <result column="password" property="password" jdbcType="VARCHAR"/>
+        <result column="role" property="role" jdbcType="VARCHAR"/>
+        <result column="factory_name" property="factoryName" jdbcType="VARCHAR"/>
+        <result column="factory_description" property="factoryDescription" jdbcType="VARCHAR"/>
+        <result column="contact_email" property="contactEmail" jdbcType="VARCHAR"/>
+        <result column="real_name" property="realName" jdbcType="VARCHAR"/>
+        <result column="created_at" property="createdAt" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.hystu.springboot_.entity.User">
+        INSERT INTO users (username, password, role, factory_name, factory_description, contact_email, real_name, created_at)
+        VALUES (#{username}, #{password}, #{role}, #{factoryName}, #{factoryDescription}, #{contactEmail}, #{realName}, NOW())
+    </insert>
+
+</mapper>
